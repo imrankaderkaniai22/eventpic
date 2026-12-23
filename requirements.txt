@@ -1,0 +1,4 @@
+opencv-python-headless>=5.0,<6
+numpy
+pillow
+streamlit>=1.50,<2

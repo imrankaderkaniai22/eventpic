@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+venv/
+.venv/
+models/face_recognition_sface_2021dec.onnx
+*.part
