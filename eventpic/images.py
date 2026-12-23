@@ -1,5 +1,6 @@
 """Read uploaded photos safely, and make QR codes."""
 import io
+from urllib.parse import urlencode, urlsplit, urlunsplit
 
 import cv2
 import numpy as np
@@ -39,6 +40,13 @@ def to_jpeg(image):
     out = io.BytesIO()
     clean.save(out, "JPEG", quality=88)
     return out.getvalue()
+
+
+def guest_link(page_url, code):
+    parts = urlsplit(page_url)
+    # Streamlit Cloud runs the app at an inner address that ends in /~/+
+    path = parts.path.split("/~/+")[0].rstrip("/") + "/"
+    return urlunsplit((parts.scheme, parts.netloc, path, urlencode({"event": code}), ""))
 
 
 def qr_png(text, size=480):
