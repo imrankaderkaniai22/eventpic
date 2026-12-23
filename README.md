@@ -2,6 +2,8 @@
 
 Scan a QR code, take a selfie, and get only the event photos you are in.
 
+**Try it online:** https://imran-eventpic.streamlit.app/ (it may take a minute to wake up)
+
 1. The host uploads the event photos and gets a QR code.
 2. A guest scans it and takes a selfie.
 3. EventPic shows the photos that guest is in, ready to download.

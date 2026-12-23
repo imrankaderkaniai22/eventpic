@@ -1,12 +1,11 @@
 """EventPic: scan the QR code, take a selfie, get your own event photos."""
 import io
 import zipfile
-from urllib.parse import urlencode, urlsplit, urlunsplit
 
 import streamlit as st
 
 from eventpic.faces import FaceFinder
-from eventpic.images import BadPhoto, open_photo, qr_png, to_cv, to_jpeg
+from eventpic.images import BadPhoto, guest_link, open_photo, qr_png, to_cv, to_jpeg
 from eventpic.store import MAX_PHOTOS, EventStore, Photo, TooManyEvents
 
 st.set_page_config(page_title="EventPic", page_icon="📸")
@@ -20,11 +19,6 @@ def finder():
 @st.cache_resource
 def store():
     return EventStore()
-
-
-def event_link(code):
-    parts = urlsplit(st.context.url or "http://localhost:8501/")
-    return urlunsplit((parts.scheme, parts.netloc, parts.path or "/", urlencode({"event": code}), ""))
 
 
 def as_zip(photos):
@@ -89,7 +83,7 @@ def create_event(name, files):
 
 
 def show_event(event):
-    link = event_link(event.code)
+    link = guest_link(st.context.url or "http://localhost:8501/", event.code)
     st.subheader(event.name)
     st.write(f"{len(event.photos)} photos, {sum(len(p.faces) for p in event.photos)} faces found.")
     qr = qr_png(link)
