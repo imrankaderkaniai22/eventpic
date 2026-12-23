@@ -7,7 +7,7 @@ from PIL import Image
 
 from eventpic.download import ensure_model
 from eventpic.faces import FaceFinder, is_match
-from eventpic.images import BadPhoto, open_photo, qr_png, to_cv, to_jpeg
+from eventpic.images import BadPhoto, guest_link, open_photo, qr_png, to_cv, to_jpeg
 from eventpic.store import KEEP_SECONDS, MAX_EVENTS, MAX_PHOTOS, EventStore, Photo, TooManyEvents
 
 ASHA = np.array([1.0, 0.0, 0.0])
@@ -99,3 +99,9 @@ def test_changed_model_file_is_refused(tmp_path):
     with pytest.raises(RuntimeError):
         ensure_model(target, url=source.as_uri())
     assert not target.exists()
+
+
+def test_guest_link_uses_the_public_address():
+    for page in ("https://a.streamlit.app/~/+/", "https://a.streamlit.app/~/+?event=old", "https://a.streamlit.app", "https://a.streamlit.app/"):
+        assert guest_link(page, "abc") == "https://a.streamlit.app/?event=abc"
+    assert guest_link("http://localhost:8501/", "abc") == "http://localhost:8501/?event=abc"
